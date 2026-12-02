@@ -245,7 +245,10 @@ h1, h2, h3, p, li, a, dd { overflow-wrap: break-word; }
 .form-status { min-height: 1.4em; font-size: .9rem; }
 .form-status.error { color: #c0392b; }
 .form-status.ok { color: var(--accent); }
-.form-status a { text-decoration: underline; font-weight: 700; }
+.form-fallback { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.form-fallback .btn { text-decoration: none; }
+.form-status.error .btn-solid, .form-status.ok .btn-solid { color: var(--on-accent); }
+.form-status.error .btn-line, .form-status.ok .btn-line { color: var(--ink); }
 .form { position: relative; }
 .btn:disabled { opacity: .7; cursor: wait; transform: none; }
 [data-theme="dark"] .form-status.error { color: #ff8a80; }

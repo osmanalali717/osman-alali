@@ -108,6 +108,34 @@ const statusEl = document.getElementById("formStatus");
 const sendBtn = document.getElementById("sendBtn");
 const sendLabel = sendBtn.querySelector(".btn-label");
 
+// If automatic sending fails, give the visitor a one-click way to send it anyway
+function showFallback(text, kind, name, email, message) {
+  statusEl.textContent = text + " ";
+  if (kind) statusEl.classList.add(kind);
+
+  const subject = "Portfolio message from " + name;
+  const body = message + "\n\n" + name + "\n" + email;
+
+  const box = document.createElement("span");
+  box.className = "form-fallback";
+
+  const gmail = document.createElement("a");
+  gmail.className = "btn btn-solid btn-sm";
+  gmail.target = "_blank";
+  gmail.rel = "noopener";
+  gmail.textContent = "Send via Gmail";
+  gmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(MY_EMAIL) +
+    "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+  const mail = document.createElement("a");
+  mail.className = "btn btn-line btn-sm";
+  mail.textContent = "Open email app";
+  mail.href = "mailto:" + MY_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+  box.append(gmail, mail);
+  statusEl.append(box);
+}
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -159,8 +187,13 @@ form.addEventListener("submit", async (e) => {
       throw new Error(data.message || "Request failed");
     }
   } catch (err) {
-    statusEl.innerHTML = 'Sorry, the message could not be sent. Please email me directly: <a href="mailto:' + MY_EMAIL + '">' + MY_EMAIL + "</a>";
-    statusEl.classList.add("error");
+    const msg = String((err && err.message) || "");
+    if (/activat/i.test(msg)) {
+      // first time only: FormSubmit asks the owner to confirm the form by email
+      showFallback("Almost there! The form is being activated. To make sure I get your message now, send it with one click:", "ok", name, email, message);
+    } else {
+      showFallback("Sorry, the message could not be sent automatically. Send it with one click instead:", "error", name, email, message);
+    }
   } finally {
     sendBtn.disabled = false;
     sendLabel.textContent = "Send message";
