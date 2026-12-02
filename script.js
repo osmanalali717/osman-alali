@@ -164,7 +164,7 @@ form.addEventListener("submit", async (e) => {
   sendLabel.textContent = "Sending…";
 
   try {
-    const res = await fetch("https://formsubmit.co/ajax/" + MY_EMAIL, {
+    const res = await fetch("dcdb3319-7e7f-458c-84ae-99f298444ded" + MY_EMAIL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
