@@ -1,222 +1,282 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Osman Al Ali - Premium Responsive Portfolio</title>
-     <meta name="google-site-verification" content="hrzRO6LIbcwlQLFWRqrJxPPA270iJ_Ffe3JUOVoTqto" />
-    <link rel="stylesheet" href="style.css">
-    
-    <style>
-        .matrix-panel form button,
-        .matrix-panel form button[type="submit"],
-        form button,
-        form button[type="submit"],
-        .btn-prime {
-            display: block !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            text-align: center !important;
-            padding: 16px 24px !important;
-            border: 1px solid #00ff66 !important;
-            background-color: rgba(0, 255, 102, 0.04) !important;
-            background: rgba(0, 255, 102, 0.04) !important;
-            color: #00ff66 !important;
-            text-transform: uppercase !important;
-            font-weight: 700 !important;
-            letter-spacing: 1.5px !important;
-            border-radius: 4px !important;
-            cursor: pointer !important;
-            margin-top: 24px !important;
-            box-shadow: none !important;
-            text-shadow: none !important;
-            transition: all 0.3s ease-in-out !important;
-            -webkit-appearance: none !important; 
-            -moz-appearance: none !important;
-        }
-
-        .matrix-panel form button[type="submit"]:hover,
-        form button[type="submit"]:hover,
-        .btn-prime:hover { 
-            background-color: #00ff66 !important;
-            background: #00ff66 !important;
-            color: #060a07 !important; 
-            box-shadow: 0 0 25px rgba(0, 255, 102, 0.5) !important;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="hrzRO6LIbcwlQLFWRqrJxPPA270iJ_Ffe3JUOVoTqto">
+  <meta name="description" content="Osman Ahmad Al Ali - IT Technician (BT3) and aspiring Web Developer from Beirut, Lebanon. HTML, CSS, JavaScript, Node.js, PC hardware and technical support.">
+  <meta name="theme-color" content="#064b52">
+  <title>Osman Al Ali – Web Developer &amp; IT Technician</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23064b52'/%3E%3Ccircle cx='29' cy='46' r='14.5' fill='none' stroke='%23f6f1e6' stroke-width='6.5'/%3E%3Cpath d='M56 63 L71 29 L86 63 M61.5 52 H80.5' fill='none' stroke='%23e0ad42' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='20' y='75' width='60' height='5' rx='2.5' fill='%23e0ad42'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
-    <div class="laser-top-line"></div>
-    <header>
-        <div class="header-container">
-            <div class="portfolio-logo-box">
-                <img src="logo.png" alt="Osman Logo" class="brand-logo-img">
-            </div>
+  <!-- logo (drawn in code, no image file needed) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a6468"/><stop offset="1" stop-color="#053a40"/></linearGradient>
+    </defs>
+    <rect width="100" height="100" rx="26" fill="url(#lg)"/>
+    <circle cx="29" cy="46" r="14.5" fill="none" stroke="#f6f1e6" stroke-width="6.5"/>
+    <path d="M56 63 L71 29 L86 63 M61.5 52 H80.5" fill="none" stroke="#e0ad42" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="20" y="75" width="60" height="5" rx="2.5" fill="#e0ad42"/>
+    <rect x="20" y="75" width="18" height="5" rx="2.5" fill="#f6f1e6"/>
+    </symbol>
+  </svg>
 
-            <button class="hamburger-menu-btn" id="mobileMenuTrigger" aria-label="Toggle Menu">
-                <span class="bar-line"></span>
-                <span class="bar-line"></span>
-                <span class="bar-line"></span>
-            </button>
+  <!-- ===== SIDEBAR (becomes a top bar on phones) ===== -->
+  <aside class="side" id="side">
+    <div class="side-top">
+      <a href="#home" class="side-brand" aria-label="Osman Al Ali, home">
+        <span class="logo-box"><svg viewBox="0 0 100 100" role="img" aria-label="Osman Al Ali logo"><use href="#logo"/></svg></span>
+        <span class="side-name">Osman Al Ali<small>IT Technician · Web Developer</small></span>
+      </a>
 
-            <div class="nav-wing-left" id="navWingLeft">
-                <a href="#home" class="menu-anchor active">Home</a>
-                <a href="#projects" class="menu-anchor">Creations</a>
-            </div>
-            
-            <div class="nav-wing-right" id="navWingRight">
-                <a href="#connect" class="menu-anchor">Connect</a>
-                <a href="mailto:oa2307368@gmail.com" class="social-nav-link">Email</a>
-                <a href="https://linkedin.com" target="_blank" class="social-nav-link">LinkedIn</a>
-                <a href="https://github.com" target="_blank" class="social-nav-link">GitHub</a>
-                <a href="https://osmanalali717.github.io/bmw-multimedia-hub/" target="_blank" class="social-nav-link" style="color: #00ff66 !important; font-weight: bold;">BMW Project 🚀</a>
+      <div class="side-tools">
+        <button class="tool-btn" id="themeToggle" aria-label="Switch between light and dark theme" title="Light / Dark">
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="tool-btn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
 
-            </div>
+    <nav class="side-nav" id="navMenu" aria-label="Main">
+      <a href="#home"><i>01</i>Home</a>
+      <a href="#about"><i>02</i>About</a>
+      <a href="#skills"><i>03</i>Skills</a>
+      <a href="#experience"><i>04</i>Experience</a>
+      <a href="#projects"><i>05</i>Projects</a>
+      <a href="#contact"><i>06</i>Contact</a>
+    </nav>
+
+    <div class="side-foot">
+      <a href="cv.pdf" class="side-cv" download="Osman-Al-Ali-CV.pdf">Download CV <span>↓</span></a>
+      <div class="side-links">
+        <!-- TODO: replace with YOUR real profile links -->
+        <a href="https://github.com/osmanalali717" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:oa2307368@gmail.com">Email</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="block hero">
+      <div class="wrap">
+        <p class="kicker"><i class="dot"></i> Available for work · Beirut, Lebanon</p>
+
+        <h1>I build <em>websites</em> and keep <em>computers</em> running.</h1>
+
+        <p class="lead">
+          Hi, I'm Osman Ahmad Al Ali, an <span class="typed-wrap"><span id="typed"></span><span class="caret"></span></span>
+          I work with HTML, CSS, JavaScript and Node.js, and I'm just as comfortable assembling a PC or fixing Windows.
+        </p>
+
+        <div class="actions">
+          <a href="#projects" class="btn btn-solid">See my work <span class="arrow">→</span></a>
+          <a href="#contact" class="btn btn-line">Get in touch</a>
         </div>
-    </header>
 
-    <div class="ambient-glow spot-1"></div>
-    <div class="ambient-glow bg-glow-2"></div>
+        <dl class="facts">
+          <div><dt>Since</dt><dd>2022</dd></div>
+          <div><dt>Education</dt><dd>BT3 in IT</dd></div>
+          <div><dt>Based in</dt><dd>Beirut</dd></div>
+        </dl>
+      </div>
+    </section>
 
-    <main class="hero-dashboard" id="home">
-        <div class="hero-intro-column">
-            <div class="status-tag">
-                <span class="pulse-dot"></span>
-                SECURE_FEED_ONLINE // READY
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="block">
+      <div class="wrap">
+        <header class="head reveal"><span class="num">02</span><h2>About me</h2></header>
+
+        <div class="about reveal">
+          <p class="big">
+            Detail-oriented IT Technician (BT3) and aspiring web developer with strong expertise
+            across computer hardware, software troubleshooting and modern web technologies.
+          </p>
+          <p>
+            I'm adept at physical PC assembly, network configuration and building responsive web
+            applications. I organize my technical workflow with Jira and I enjoy giving people
+            clear, friendly technical support.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="block">
+      <div class="wrap">
+        <header class="head reveal"><span class="num">03</span><h2>Skills</h2></header>
+
+        <ul class="rows">
+          <li class="row reveal">
+            <span class="row-n">A</span>
+            <div class="row-main">
+              <h3>Web Development</h3>
+              <p>Responsive pages and Node.js projects with clean, well-structured code.</p>
             </div>
-            <h1 class="hero-name">Osman<br>Al Ali</h1>
-            <div class="dynamic-text-box">
-                I am a <span class="text-glow-green">Full-Stack Developer</span><span class="terminal-cursor">|</span>
+            <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Node.js</li></ul>
+          </li>
+          <li class="row reveal">
+            <span class="row-n">B</span>
+            <div class="row-main">
+              <h3>IT &amp; Hardware</h3>
+              <p>Component identification, PC assembly, diagnostics, upgrades and repairs.</p>
             </div>
-            <p class="hero-paragraph">
-                Designing, scripting, and deploying elite web platforms. Converting complex logical frameworks into fast, responsive user interface viewports.
+            <ul class="tags"><li>PC Assembly</li><li>CPU · GPU · RAM</li><li>Motherboards</li></ul>
+          </li>
+          <li class="row reveal">
+            <span class="row-n">C</span>
+            <div class="row-main">
+              <h3>Software &amp; OS</h3>
+              <p>Clean installs, formatting and fixing complex Windows conflicts and errors.</p>
+            </div>
+            <ul class="tags"><li>Windows</li><li>Formatting</li><li>Troubleshooting</li><li>Tech Support</li></ul>
+          </li>
+          <li class="row reveal">
+            <span class="row-n">D</span>
+            <div class="row-main">
+              <h3>Tools &amp; Office</h3>
+              <p>Task tracking, documentation and professional reports.</p>
+            </div>
+            <ul class="tags"><li>Jira</li><li>NPM</li><li>Excel</li><li>Word</li><li>PowerPoint</li></ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience" class="block">
+      <div class="wrap">
+        <header class="head reveal"><span class="num">04</span><h2>Experience</h2></header>
+
+        <article class="job reveal">
+          <div class="job-meta">
+            <span class="job-date">2022 – Present</span>
+            <span class="job-co">Freelance / Private Projects</span>
+          </div>
+          <div class="job-body">
+            <h3>IT &amp; Software Technician / Web Developer</h3>
+            <ul class="job-list">
+              <li><strong>Web development:</strong> design, build and deploy web environments with HTML, CSS, JavaScript and Node.js, keeping project structures and code clean.</li>
+              <li><strong>Project tracking:</strong> use Jira to structure development stages, track tasks and document software and hardware setups.</li>
+              <li><strong>PC hardware:</strong> identify and assemble CPU, GPU, RAM and motherboards; run diagnostics, upgrades and replacements.</li>
+              <li><strong>Software troubleshooting:</strong> OS installation, clean formatting and resolving complex Windows conflicts and errors.</li>
+              <li><strong>Technical support:</strong> remote and on-site help for end-users, plus structured data and reports in Excel and Word.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job reveal">
+          <div class="job-meta">
+            <span class="job-date">Education</span>
+            <span class="job-co">Lebanon</span>
+          </div>
+          <div class="job-body">
+            <h3>BT3 in Information Technology</h3>
+            <p class="job-sub">Bir Hassan Technical Institute</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="block">
+      <div class="wrap">
+        <header class="head reveal"><span class="num">05</span><h2>Projects</h2></header>
+
+        <article class="project reveal">
+          <!-- Put a screenshot in images/bmw.jpg. If missing, a styled placeholder shows. -->
+          <a class="shot" href="https://osmanalali717.github.io/bmw-multimedia-hub/" target="_blank" rel="noopener" aria-label="Open the BMW showcase">
+            <span class="shot-fallback"><strong>BMW</strong><small>Multimedia Hub</small></span>
+            <img src="images/bmw.jpg" alt="Screenshot of the BMW Interactive Fan Showcase" loading="lazy" onerror="this.remove()">
+          </a>
+          <div class="project-body">
+            <span class="label">Featured project</span>
+            <h3>BMW Interactive Fan Showcase</h3>
+            <p>
+              A responsive multimedia site with video, an image slider and an
+              interactive soundboard, built with plain HTML, CSS and JavaScript.
             </p>
-            <a href="#connect" class="btn-prime">Transmit Mail</a>
-        </div>
-
-        <div class="matrix-panel glow-card">
-            <div class="matrix-header">
-                <h3>ENGINEERING MODULES</h3>
-                <p>Toggle technical capability blocks</p>
+            <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+            <div class="actions">
+              <a href="https://osmanalali717.github.io/bmw-multimedia-hub/" target="_blank" rel="noopener" class="btn btn-solid btn-sm">Live demo <span class="arrow">↗</span></a>
+              <!-- TODO: add your repo link -->
+              <a href="https://github.com/osmanalali717" target="_blank" rel="noopener" class="btn btn-line btn-sm">Source code</a>
             </div>
+          </div>
+        </article>
 
-            <div class="selector-tabs-grid" id="tabsContainer">
-                <button class="tab-btn active" data-tab="client">Client Stacks</button>
-                <button class="tab-btn" data-tab="server">Server Logic</button>
-                <button class="tab-btn" data-tab="agile">Agile Tracks</button>
-            </div>
-
-            <div class="tab-content-wrapper">
-                <div class="capability-card active" id="tab-client">
-                    <h3 class="card-headline">Frontend Engineering</h3>
-                    <p class="card-description">
-                        Building responsive user viewports with valid HTML5 structural frameworks and modular layout styles.
-                    </p>
-                    <div class="fix-tags-layout">
-                        <span>HTML5</span>
-                        <span>CSS3 Layouts</span>
-                        <span>JavaScript</span>
-                    </div>
-                </div>
-
-                <div class="capability-card" id="tab-server" style="display: none;">
-                    <h3 class="card-headline">Backend Systems</h3>
-                    <p class="card-description">
-                        Architecting robust server environments and database schemas with optimal data transfer protocols.
-                    </p>
-                    <div class="fix-tags-layout">
-                        <span>Node.js</span>
-                        <span>Express</span>
-                        <span>MongoDB</span>
-                    </div>
-                </div>
-
-                <div class="capability-card" id="tab-agile" style="display: none;">
-                    <h3 class="card-headline">Project Workflows</h3>
-                    <p class="card-description">
-                        Managing version control parameters and establishing secure development operations pathways.
-                    </p>
-                    <div class="fix-tags-layout">
-                        <span>Git / DevOps</span>
-                        <span>Jira Architecture</span>
-                        <span>Agile</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <section class="creations-section" id="projects">
-        <div class="section-title">
-            <span class="glow-subtitle">// METADATA_FEED</span>
-            <h2>Deployed Solutions</h2>
-        </div>
-        
-        <div class="creations-grid">
-        <div class="exhibit-card glow-card" style="position: relative;">
-            <h3 style="color: #00ff66;">BMW Interactive Fan Showcase</h3>
-            <p>An advanced responsive deployment utilizing custom video tracks, multimedia elements, image layout slider modules, and an interactive system soundboard engine.</p>
-            <div class="fix-tags-layout">
-             <span>HTML5 Core</span>
-             <span>CSS Media</span>
-            <span>JavaScript API</span>
-        </div>
-    <a href="https://osmanalali717.github.io/bmw-multimedia-hub/" target="_blank" class="bmw-showcase-link-btn">Launch Showcase 🚀</a>
-</div>
-
-            <div class="exhibit-card glow-card">
-                <h3>Responsive Layout Frameworks</h3>
-                <p>Architecting smooth layout viewports using raw CSS structures and dynamic script media rules.</p>
-                <div class="fix-tags-layout">
-                    <span>HTML5</span>
-                    <span>CSS3 Core</span>
-                </div>
-            </div>
-
-            <div class="exhibit-card glow-card">
-                <h3>Server-Side Application Logic</h3>
-                <p>Building secure backend data pathways and asynchronous server routines using optimized Node environments.</p>
-                <div class="fix-tags-layout">
-                    <span>Node.js</span>
-                    <span>NPM Modules</span>
-                </div>
-            </div>
-
-            <div class="exhibit-card glow-card">
-                <h3>Agile Project Trackers</h3>
-                <p>Coordinating software engineering sprints and task workflows inside structured Jira spaces.</p>
-                <div class="fix-tags-layout">
-                    <span>Jira Software</span>
-                    <span>Workflows</span>
-                </div>
-            </div>
-        </div>
+        <!-- Copy this block for each new project you finish -->
+        <article class="project project-soon reveal">
+          <div class="shot"><span class="shot-fallback"><strong>{ }</strong><small>Coming soon</small></span></div>
+          <div class="project-body">
+            <span class="label">In progress</span>
+            <h3>More projects coming soon</h3>
+            <p>New web projects are on the way. They will appear here with a live link and source code.</p>
+            <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>NPM</li></ul>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section class="creations-section" id="connect">
-        <div class="section-title">
-            <span class="glow-subtitle">// SECURE_TUNNEL</span>
-            <h2>Commence Partnership</h2>
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="block contact">
+      <div class="wrap">
+        <header class="head reveal"><span class="num">06</span><h2>Contact</h2></header>
+
+        <div class="reveal">
+          <p class="big">Need a website, a PC built or a technical problem solved?</p>
+          <a class="mega-mail" href="mailto:oa2307368@gmail.com">oa2307368@gmail.com</a>
         </div>
 
-        <div class="matrix-panel glow-card">
-            <h3>Directory Pins</h3>
-            <p>Direct communications handles for local assignment routing or remote developer contracts.</p>
-            <p><strong>LOCATION NODE:</strong> Beirut, Lebanon</p>
-            <p><strong>ROUTING EMAIL:</strong> oa2307368@gmail.com</p>
+        <div class="contact-grid reveal">
+          <ul class="contact-list">
+            <li><span>Phone</span><a href="tel:+96176743524">+961 76 743 524</a></li>
+            <li><span>Email</span><a href="mailto:oa2307368@gmail.com">oa2307368@gmail.com</a></li>
+            <li><span>Location</span><b>Jnah, Soltan Brahim, Beirut, Lebanon</b></li>
+          </ul>
 
-            <form action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="access_key" value="06629a63-bacc-4de0-8caf-cad58568107b">
-            <input type="text" name="name" placeholder="Youser Name..." required>
-            <input type="email" name="email" placeholder=" Email..." required>
-            <textarea name="message" placeholder="Write your message here..." required></textarea>
-            <button type="submit">Submit</button>
-            </form>
+          <form id="contactForm" class="form" novalidate>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
 
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="How can I help?" required></textarea>
+
+            <!-- hidden spam trap: real people never see or fill this -->
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
+
+            <button type="submit" class="btn btn-solid" id="sendBtn"><span class="btn-label">Send message</span> <span class="arrow">→</span></button>
+            <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
+      </div>
     </section>
 
-    <script src="script.js"></script>
+    <footer class="footer">
+      <p>&copy; <span id="year"></span> Osman Ahmad Al Ali · Beirut, Lebanon</p>
+    </footer>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
 </body>
 </html>
