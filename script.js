@@ -103,6 +103,10 @@ toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smoot
 
 // ===== Contact form: sends the message straight to your Gmail (no email app needed) =====
 const MY_EMAIL = "oa2307368@gmail.com";
+
+// Get your free key at https://web3forms.com (enter your email, the key arrives in your inbox)
+// then paste it between the quotes below.
+const WEB3FORMS_KEY = "PASTE_YOUR_ACCESS_KEY_HERE";
 const form = document.getElementById("contactForm");
 const statusEl = document.getElementById("formStatus");
 const sendBtn = document.getElementById("sendBtn");
@@ -164,18 +168,31 @@ form.addEventListener("submit", async (e) => {
   sendLabel.textContent = "Sending…";
 
   try {
-    const res = await fetch("dcdb3319-7e7f-458c-84ae-99f298444ded" + MY_EMAIL, {
+    const useWeb3 = WEB3FORMS_KEY && WEB3FORMS_KEY.indexOf("dcdb3319-7e7f-458c-84ae-99f298444ded") !== 0;
+    const url = useWeb3 ? "https://api.web3forms.com/submit" : "https://formsubmit.co/ajax/" + MY_EMAIL;
+    const payload = useWeb3
+      ? {
+          access_key: WEB3FORMS_KEY,
+          subject: "Portfolio message from " + name,
+          from_name: "Portfolio website",
+          name: name,
+          email: email,
+          message: message
+        }
+      : {
+          name: name,
+          email: email,
+          message: message,
+          _subject: "Portfolio message from " + name,
+          _replyto: email,
+          _template: "table",
+          _captcha: "false"
+        };
+
+    const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        name: name,
-        email: email,
-        message: message,
-        _subject: "Portfolio message from " + name,
-        _replyto: email,
-        _template: "table",
-        _captcha: "false"
-      })
+      body: JSON.stringify(payload)
     });
     const data = await res.json().catch(() => ({}));
 
@@ -201,3 +218,4 @@ form.addEventListener("submit", async (e) => {
 });
 
 // ===== Footer year =====
+document.getElementById("year").textContent = new Date().getFullYear();
